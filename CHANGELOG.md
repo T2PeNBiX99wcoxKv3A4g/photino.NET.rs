@@ -1,5 +1,18 @@
 # Changelog
 
+## [4.4.9](https://github.com/T2PeNBiX99wcoxKv3A4g/photino.NET.rs/compare/v4.4.8..v4.4.9) - 2026-12-06
+
+### 🐛 Bug Fixes
+
+- Resume a suspended page before showing the window - ([56348d8](https://github.com/T2PeNBiX99wcoxKv3A4g/photino.NET.rs/commit/56348d80e6eeb555e0b32b522c71af77c8e4ae74))
+- Resolve the sample native library from the sibling checkout - ([46a171a](https://github.com/T2PeNBiX99wcoxKv3A4g/photino.NET.rs/commit/46a171ad2c966b70f91368f87c6d7a7b2277e41e))
+- Serialize script-execution literals with a source-generated context - ([bedae88](https://github.com/T2PeNBiX99wcoxKv3A4g/photino.NET.rs/commit/bedae88bb643511d6ce12fd4cc97852de441f8ff))
+
+### Action
+
+- Update version and update `CHANGELOG.md` - ([76c6e5f](https://github.com/T2PeNBiX99wcoxKv3A4g/photino.NET.rs/commit/76c6e5f2b7844368b7d0e5e9f9141f858b2a6a14))
+
+
 ## [4.4.8](https://github.com/T2PeNBiX99wcoxKv3A4g/photino.NET.rs/compare/v4.4.7..v4.4.8) - 2026-12-03
 
 ### 📚 Documentation
