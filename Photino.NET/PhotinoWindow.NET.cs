@@ -21,6 +21,9 @@ public partial class PhotinoWindow
 
     private string? _iconFile;
 
+    /// <summary>Whether the page was suspended, so <see cref="Show" /> knows to resume it first.</summary>
+    private bool _pageSuspended;
+
     ///<summary>Gets or sets the native window maximum height in pixels.</summary>
     private int _maxHeight = int.MaxValue;
 
@@ -1664,6 +1667,11 @@ public partial class PhotinoWindow
         var state = PhotinoPageState.Unsupported;
         Invoke(() => state = (PhotinoPageState)Photino_SetPageSuspended(_nativeInstance,
             suspended ? (byte)1 : (byte)0));
+
+        // Remembered so Show() can undo it: a suspended page has its control hidden, and a window
+        // shown over it stays blank. A platform that cannot suspend leaves the flag alone.
+        _pageSuspended = suspended && state != PhotinoPageState.Unsupported;
+
         return state;
     }
 

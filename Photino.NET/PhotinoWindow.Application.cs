@@ -31,7 +31,15 @@ public partial class PhotinoWindow
         EnsureNativeWindow();
 
         if (_nativeInstance != IntPtr.Zero)
+        {
+            // Suspending a page hides the browser control, that being how a hidden window gives the
+            // renderer back; showing the window without resuming first would show an empty frame that
+            // no navigation fills in, because navigation alone never makes the control visible again.
+            if (_pageSuspended)
+                SetPageSuspended(false);
+
             Invoke(() => Photino_Show(_nativeInstance));
+        }
 
         return this;
     }
