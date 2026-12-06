@@ -29,6 +29,9 @@
         <OutputType>Library</OutputType>
         <IsPackable>true</IsPackable>
         <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+        <!-- The apps that consume this library publish as trimmed, single-file, and increasingly as
+             Native AOT, so the analysis runs here: a warning is a warning in every one of them. -->
+        <IsAotCompatible>true</IsAotCompatible>
         <Copyright>Copyright (C) 2025</Copyright>
     </PropertyGroup>
 

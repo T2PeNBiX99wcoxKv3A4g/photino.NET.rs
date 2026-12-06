@@ -78,9 +78,9 @@ public partial class PhotinoWindow
 
     private static string CreateScriptExecutionWrapper(string id, string script)
     {
-        var serializedId = JsonSerializer.Serialize(id);
-        var serializedType = JsonSerializer.Serialize(ExecuteScriptCallbackMessageType);
-        var serializedScript = JsonSerializer.Serialize(script);
+        var serializedId = JsonSerializer.Serialize(id, PhotinoJsonContext.Default.String);
+        var serializedType = JsonSerializer.Serialize(ExecuteScriptCallbackMessageType, PhotinoJsonContext.Default.String);
+        var serializedScript = JsonSerializer.Serialize(script, PhotinoJsonContext.Default.String);
 
         return $$"""
                  (() => {
