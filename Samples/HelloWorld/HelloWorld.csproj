@@ -18,15 +18,35 @@
         <None Update="wwwroot\**" CopyToOutputDirectory="PreserveNewest"/>
     </ItemGroup>
 
-    <!-- The native half is built from the sibling repository; point PHOTINO_NATIVE_DLL elsewhere if
-         the two checkouts are not side by side. -->
+    <!-- The native half is a separate checkout: ../photino.Native.rs beside this repository. A
+         checkout somewhere else sets PhotinoNativeRepository, and a library built elsewhere (or
+         restored from the package) sets PhotinoNativeDll, or PHOTINO_NATIVE_DLL from the shell. -->
     <PropertyGroup>
+        <PhotinoNativeRepository Condition="'$(PhotinoNativeRepository)' == ''">$(MSBuildThisFileDirectory)..\..\..\photino.Native.rs</PhotinoNativeRepository>
+        <!-- cargo writes the profile into the path. Release stays the default even for a Debug
+             build of the sample: the native half is what opens the window. -->
+        <PhotinoNativeProfile Condition="'$(PhotinoNativeProfile)' == ''">release</PhotinoNativeProfile>
+
+        <PhotinoNativeExtension Condition="$([MSBuild]::IsOSPlatform('Linux'))">.so</PhotinoNativeExtension>
+        <PhotinoNativeExtension Condition="$([MSBuild]::IsOSPlatform('OSX'))">.dylib</PhotinoNativeExtension>
+        <PhotinoNativeExtension Condition="'$(PhotinoNativeExtension)' == ''">.dll</PhotinoNativeExtension>
+        <!-- cargo prefixes a shared library on Unix; the name the app loads does not carry the
+             prefix, so it belongs only to the path we copy from. -->
+        <PhotinoNativeCargoPrefix Condition="'$(PhotinoNativeExtension)' != '.dll'">lib</PhotinoNativeCargoPrefix>
+
         <PhotinoNativeDll Condition="'$(PhotinoNativeDll)' == '' And '$(PHOTINO_NATIVE_DLL)' != ''">$(PHOTINO_NATIVE_DLL)</PhotinoNativeDll>
-        <PhotinoNativeDll Condition="'$(PhotinoNativeDll)' == ''">$(MSBuildThisFileDirectory)..\..\..\..\photino.Native.rs\target\release\photino_native.dll</PhotinoNativeDll>
+        <PhotinoNativeDll Condition="'$(PhotinoNativeDll)' == ''">$(PhotinoNativeRepository)\target\$(PhotinoNativeProfile)\$(PhotinoNativeCargoPrefix)photino_native$(PhotinoNativeExtension)</PhotinoNativeDll>
     </PropertyGroup>
 
     <ItemGroup Condition="Exists('$(PhotinoNativeDll)')">
-        <None Include="$(PhotinoNativeDll)" Link="Photino.Native.dll" CopyToOutputDirectory="PreserveNewest"/>
+        <None Include="$(PhotinoNativeDll)" Link="Photino.Native$(PhotinoNativeExtension)"
+              CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest"/>
     </ItemGroup>
+
+    <!-- Without the library the host throws as the first window is created, and nothing before that
+         says which path was tried, so the build says it. -->
+    <Target Name="WarnWhenNativeLibraryIsMissing" BeforeTargets="PrepareForBuild" Condition="!Exists('$(PhotinoNativeDll)')">
+        <Warning Text="Photino.Native is not at '$(PhotinoNativeDll)'. Build ../photino.Native.rs, or set PhotinoNativeDll (PHOTINO_NATIVE_DLL) to the library."/>
+    </Target>
 
 </Project>
