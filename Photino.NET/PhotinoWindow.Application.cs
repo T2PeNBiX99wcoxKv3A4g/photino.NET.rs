@@ -121,6 +121,50 @@ public partial class PhotinoWindow
         return this;
     }
 
+    /// <summary>
+    ///     Whether the platform has a minimize request of its own. It does not on Wayland, whose
+    ///     xdg-shell has no such request: the window is hidden there instead, which
+    ///     <see cref="Minimized" /> reports and <see cref="SetMinimized" /> undoes. An application
+    ///     that keeps a control for bringing the window back can tell the two apart with this.
+    /// </summary>
+    /// <remarks>
+    ///     Before the window exists this answers for the platform in general; ask again once it
+    ///     does.
+    /// </remarks>
+    public bool CanMinimize
+    {
+        get
+        {
+            if (_nativeInstance == IntPtr.Zero)
+                return true;
+
+            var canMinimize = true;
+            Invoke(() => Photino_GetCanMinimize(_nativeInstance, out canMinimize));
+            return canMinimize;
+        }
+    }
+
+    /// <summary>
+    ///     Whether the platform has a maximize request of its own. It does everywhere this library
+    ///     runs; a tiling compositor may still have its own opinion of what to do with it.
+    /// </summary>
+    /// <remarks>
+    ///     Before the window exists this answers for the platform in general; ask again once it
+    ///     does.
+    /// </remarks>
+    public bool CanMaximize
+    {
+        get
+        {
+            if (_nativeInstance == IntPtr.Zero)
+                return true;
+
+            var canMaximize = true;
+            Invoke(() => Photino_GetCanMaximize(_nativeInstance, out canMaximize));
+            return canMaximize;
+        }
+    }
+
     /// <summary>Brings the window back to its normal state.</summary>
     public PhotinoWindow RestoreWindow()
     {

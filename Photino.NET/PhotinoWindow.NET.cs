@@ -846,6 +846,10 @@ public partial class PhotinoWindow
 
     /// <summary>
     ///     Gets or sets whether the native window is maximized.
+    ///     On Linux this is the state the window asked for, corrected by a transition the window
+    ///     manager really reports once the window is on screen; it is never GDK's tiled state for a
+    ///     new window, which no application asked for. A toggle therefore asks for maximize on a
+    ///     window that was not maximized.
     ///     Default is false.
     /// </summary>
     public bool Maximized
@@ -906,6 +910,8 @@ public partial class PhotinoWindow
 
     /// <summary>
     ///     Gets or sets whether the native window is minimized (hidden).
+    ///     On Wayland, whose xdg-shell has no minimize request, the window is hidden instead and
+    ///     this reports that, so <c>Minimized = false</c> still brings it back.
     ///     Default is false.
     /// </summary>
     public bool Minimized

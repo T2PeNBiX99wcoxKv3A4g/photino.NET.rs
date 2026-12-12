@@ -273,6 +273,24 @@ public partial class PhotinoWindow
     private static partial void Photino_GetMinimized(IntPtr instance,
         [MarshalAs(UnmanagedType.I1)] out bool minimized);
 
+    /// <summary>Whether the platform has a minimize request of its own.</summary>
+    [LibraryImport(DLL_NAME, SetLastError = true)]
+    [UnmanagedCallConv(CallConvs = new[]
+    {
+        typeof(CallConvCdecl)
+    })]
+    private static partial void Photino_GetCanMinimize(IntPtr instance,
+        [MarshalAs(UnmanagedType.I1)] out bool canMinimize);
+
+    /// <summary>Whether the platform has a maximize request of its own.</summary>
+    [LibraryImport(DLL_NAME, SetLastError = true)]
+    [UnmanagedCallConv(CallConvs = new[]
+    {
+        typeof(CallConvCdecl)
+    })]
+    private static partial void Photino_GetCanMaximize(IntPtr instance,
+        [MarshalAs(UnmanagedType.I1)] out bool canMaximize);
+
 
     //MARSHAL CALLS FROM Non-UI Thread to UI Thread
     [LibraryImport(DLL_NAME, SetLastError = true)]
