@@ -1,5 +1,16 @@
 # Changelog
 
+## [4.4.10](https://github.com/T2PeNBiX99wcoxKv3A4g/photino.NET.rs/compare/v4.4.9..v4.4.10) - 2026-12-12
+
+### 🐛 Bug Fixes
+
+- Report the window state the platform really has and expose the capability - ([d8418f0](https://github.com/T2PeNBiX99wcoxKv3A4g/photino.NET.rs/commit/d8418f0fcdedd60f4dcf36635e43e0809bd24100))
+
+### Action
+
+- Update version and update `CHANGELOG.md` - ([b903a66](https://github.com/T2PeNBiX99wcoxKv3A4g/photino.NET.rs/commit/b903a665d16d2cf1960ccc325f58eddd722afc7b))
+
+
 ## [4.4.9](https://github.com/T2PeNBiX99wcoxKv3A4g/photino.NET.rs/compare/v4.4.8..v4.4.9) - 2026-12-06
 
 ### 🐛 Bug Fixes
