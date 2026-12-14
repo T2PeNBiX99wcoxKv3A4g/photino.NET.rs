@@ -15,6 +15,7 @@ on:
       - "build-and-copy.config.example.json"
       - "build-and-copy.ps1"
       - "build-and-copy.sh"
+      - ".github/**"
 
 permissions:
   contents: write
