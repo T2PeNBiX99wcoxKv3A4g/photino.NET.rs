@@ -10,7 +10,18 @@ updates:
     groups:
       nuget:
         patterns: ["*"]
-        update-types: ["minor", "patch"]
+    commit-message:
+      prefix: "chore"
+      include: "scope"
+
+  # The tests - Photino.NET.Tests/Photino.NET.Tests.csproj
+  - package-ecosystem: nuget
+    directory: /Photino.NET.Tests
+    schedule:
+      interval: daily
+    groups:
+      nuget-tests:
+        patterns: ["*"]
     commit-message:
       prefix: "chore"
       include: "scope"
@@ -20,6 +31,9 @@ updates:
     directory: /
     schedule:
       interval: daily
+    groups:
+      github-actions:
+        patterns: ["*"]
     commit-message:
       prefix: "chore"
       include: "scope"
