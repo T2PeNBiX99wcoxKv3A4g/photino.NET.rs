@@ -1,5 +1,18 @@
 # Changelog
 
+## [4.4.11](https://github.com/T2PeNBiX99wcoxKv3A4g/photino.NET.rs/compare/v4.4.10..v4.4.11) - 2026-12-15
+
+### ⚙️ Miscellaneous Tasks
+
+- *(dependabot)* Add missing projects and group all updates - ([4b860d4](https://github.com/T2PeNBiX99wcoxKv3A4g/photino.NET.rs/commit/4b860d4029a009dfb4be745c43b9be69ea9395bf))
+- *(dependabot)* Align the auto-merge caller with the shared definition - ([e30c597](https://github.com/T2PeNBiX99wcoxKv3A4g/photino.NET.rs/commit/e30c59756e71887c6b9208c2a84abc9add6800ee))
+- Keep workflow-only pushes out of the release trigger - ([2f5af62](https://github.com/T2PeNBiX99wcoxKv3A4g/photino.NET.rs/commit/2f5af628ca0183c75862c2727b390f24e9f0ee64))
+
+### Action
+
+- Update version and update `CHANGELOG.md` - ([148629c](https://github.com/T2PeNBiX99wcoxKv3A4g/photino.NET.rs/commit/148629c44bd7f574ac75d05dda52d15cee65ea34))
+
+
 ## [4.4.10](https://github.com/T2PeNBiX99wcoxKv3A4g/photino.NET.rs/compare/v4.4.9..v4.4.10) - 2026-12-12
 
 ### 🐛 Bug Fixes
