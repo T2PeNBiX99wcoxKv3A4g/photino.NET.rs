@@ -1,5 +1,16 @@
 # Changelog
 
+## [4.4.12](https://github.com/T2PeNBiX99wcoxKv3A4g/photino.NET.rs/compare/v4.4.11..v4.4.12) - 2026-12-16
+
+### ⚙️ Miscellaneous Tasks
+
+- Release against Photino.Native.Rs 0.6.1 - ([71d649d](https://github.com/T2PeNBiX99wcoxKv3A4g/photino.NET.rs/commit/71d649d706ba4753ff004b5f7e4d8b325eba9565))
+
+### Action
+
+- Update version and update `CHANGELOG.md` - ([305060b](https://github.com/T2PeNBiX99wcoxKv3A4g/photino.NET.rs/commit/305060bf16bd3f00247ea79ea8009e933e8c0f1a))
+
+
 ## [4.4.11](https://github.com/T2PeNBiX99wcoxKv3A4g/photino.NET.rs/compare/v4.4.10..v4.4.11) - 2026-12-15
 
 ### ⚙️ Miscellaneous Tasks
