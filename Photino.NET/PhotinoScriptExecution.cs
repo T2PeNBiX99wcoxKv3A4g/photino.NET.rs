@@ -128,8 +128,13 @@ public partial class PhotinoWindow
                  """;
     }
 
-    private bool TryHandleScriptExecutionCallback(string message)
+    internal bool TryHandleScriptExecutionCallback(string message)
     {
+        // Real script results always carry the marker. Checking for it first keeps ordinary app
+        // messages from being parsed as JSON on the UI thread.
+        if (!message.Contains(ExecuteScriptCallbackMessageType, StringComparison.Ordinal))
+            return false;
+
         try
         {
             using var document = JsonDocument.Parse(message);

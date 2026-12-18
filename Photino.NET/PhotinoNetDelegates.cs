@@ -504,39 +504,60 @@ public partial class PhotinoWindow
     ///     Copies one response into the record the native side reads and frees: the body from memory, or
     ///     the path of a file the native side streams.
     /// </summary>
-    private static IntPtr Respond(PhotinoResourceResponse response)
+    internal static IntPtr Respond(PhotinoResourceResponse response)
     {
-        var body = response.Body is { } stream
-            ? ReadAll(stream)
-            : [];
+        var body = IntPtr.Zero;
+        var bodyLength = 0;
+
+        if (response.Body is { } stream)
+            MarshalBody(stream, out body, out bodyLength);
+        else
+            body = Marshal.AllocCoTaskMem(1);
 
         var answer = new CppWebResourceResponse
         {
             StatusCode = response.StatusCode,
             ContentType = Marshal.StringToCoTaskMemAuto(ContentTypeOf(response.Headers)),
             Headers = Marshal.StringToCoTaskMemAuto(response.Headers ?? ""),
-            Body = Marshal.AllocCoTaskMem(Math.Max(body.Length, 1)),
-            BodyLength = body.Length,
+            Body = body,
+            BodyLength = bodyLength,
             FilePath = string.IsNullOrEmpty(response.FilePath)
                 ? IntPtr.Zero
                 : Marshal.StringToCoTaskMemAuto(response.FilePath)
         };
-
-        Marshal.Copy(body, 0, answer.Body, body.Length);
 
         var pointer = Marshal.AllocCoTaskMem(Marshal.SizeOf<CppWebResourceResponse>());
         Marshal.StructureToPtr(answer, pointer, false);
         return pointer;
     }
 
-    private static byte[] ReadAll(Stream stream)
+    private static void MarshalBody(Stream stream, out IntPtr body, out int bodyLength)
     {
-        using (stream)
-        using (var memory = new MemoryStream())
+        // A memory stream already holds its bytes; copy the live segment straight into unmanaged
+        // memory instead of copying it into another array first.
+        if (stream is MemoryStream memory && memory.TryGetBuffer(out var segment))
         {
-            stream.CopyTo(memory);
-            return memory.ToArray();
+            using (memory)
+                CopySegment(segment, (int)Math.Min(memory.Position, segment.Count), out body, out bodyLength);
+            return;
         }
+
+        using (stream)
+        using (var buffer = new MemoryStream())
+        {
+            stream.CopyTo(buffer);
+            buffer.TryGetBuffer(out var copied);
+            CopySegment(copied, 0, out body, out bodyLength);
+        }
+    }
+
+    private static void CopySegment(ArraySegment<byte> segment, int offset, out IntPtr body, out int bodyLength)
+    {
+        bodyLength = Math.Max(segment.Count - offset, 0);
+        body = Marshal.AllocCoTaskMem(Math.Max(bodyLength, 1));
+
+        if (bodyLength > 0)
+            Marshal.Copy(segment.Array!, segment.Offset + offset, body, bodyLength);
     }
 
     /// <summary>

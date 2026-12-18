@@ -2814,23 +2814,39 @@ public partial class PhotinoWindow
     /// <param name="message">Message as string</param>
     public void SendWebMessage(string message)
     {
-        Log($".SendWebMessage({message})");
+        if (LogVerbosity >= 1)
+            Log($".SendWebMessage({message})");
         if (_nativeInstance == IntPtr.Zero)
             throw new ApplicationException(
                 "SendWebMessage cannot be called until after the Photino window is initialized.");
-        Invoke(() => Photino_SendWebMessage(_nativeInstance, message));
+
+        // On Windows the native send already handles both threads: it posts the message on the
+        // window thread and queues WM_SEND_MESSAGE from any other. On the other platforms the view
+        // has to be called on the loop thread, so it still goes through Invoke.
+        if (IsWindowsPlatform)
+            Photino_SendWebMessage(_nativeInstance, message);
+        else
+            Invoke(() => Photino_SendWebMessage(_nativeInstance, message));
     }
 
-    public async Task SendWebMessageAsync(string message)
+    public Task SendWebMessageAsync(string message)
     {
-        await Task.Run(() =>
+        if (IsWindowsPlatform)
         {
-            Log($".SendWebMessage({message})");
-            if (_nativeInstance == IntPtr.Zero)
-                throw new ApplicationException(
-                    "SendWebMessage cannot be called until after the Photino window is initialized.");
-            Invoke(() => Photino_SendWebMessage(_nativeInstance, message));
-        });
+            try
+            {
+                SendWebMessage(message);
+                return Task.CompletedTask;
+            }
+            catch (Exception exception)
+            {
+                return Task.FromException(exception);
+            }
+        }
+
+        // Off the UI thread the other platforms still need the blocking Invoke to marshal the
+        // send, so keep it off the caller's thread as before.
+        return Task.Run(() => SendWebMessage(message));
     }
 
     /// <summary>
