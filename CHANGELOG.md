@@ -1,5 +1,20 @@
 # Changelog
 
+## [4.4.13](https://github.com/T2PeNBiX99wcoxKv3A4g/photino.NET.rs/compare/v4.4.12..v4.4.13) - 2026-12-18
+
+### 🐛 Bug Fixes
+
+- Stamp ABI fields in prewarm parameters - ([9f1cc89](https://github.com/T2PeNBiX99wcoxKv3A4g/photino.NET.rs/commit/9f1cc89dad5fe8fd1dc2f35326731620e3ce0449))
+
+### ⚡ Performance
+
+- Trim hot-path allocations and blocking sends - ([630a8ce](https://github.com/T2PeNBiX99wcoxKv3A4g/photino.NET.rs/commit/630a8ce59238b25634d2a315f9ac7dfab4857fc3))
+
+### Action
+
+- Update version and update `CHANGELOG.md` - ([ffff85c](https://github.com/T2PeNBiX99wcoxKv3A4g/photino.NET.rs/commit/ffff85cfee3d7ec5ae5e473f9a8f3a656844035b))
+
+
 ## [4.4.12](https://github.com/T2PeNBiX99wcoxKv3A4g/photino.NET.rs/compare/v4.4.11..v4.4.12) - 2026-12-16
 
 ### ⚙️ Miscellaneous Tasks
