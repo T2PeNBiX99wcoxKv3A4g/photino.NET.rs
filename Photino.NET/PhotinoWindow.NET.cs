@@ -2645,6 +2645,11 @@ public partial class PhotinoWindow
 
     private static bool TryPrewarm(PhotinoNativeParameters parameters)
     {
+        // The native side refuses a record without the layout stamp; Prewarm builds its parameters
+        // directly instead of going through GetParamErrors, so both fields have to be set here.
+        parameters.AbiVersion = PhotinoNativeParameters.AbiVersionValue;
+        parameters.Size = (uint)Marshal.SizeOf<PhotinoNativeParameters>();
+
         var size = Marshal.SizeOf<PhotinoNativeParameters>();
         var memory = Marshal.AllocHGlobal(size);
 
